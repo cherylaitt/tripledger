@@ -5,6 +5,7 @@ Travel expense tracker for multi-currency trips. Record spends in the currency y
 ## Features
 
 - Email and password accounts with Better Auth
+- Installable progressive web app with an offline fallback page
 - Add, edit, and delete expenses (amount, currency, date, category, note)
 - Per-user default currency (Settings)
 - Monthly totals with live ECB rates via [Frankfurter](https://www.frankfurter.app/) (no API key)
