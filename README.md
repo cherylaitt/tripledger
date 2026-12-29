@@ -1,3 +1,3 @@
 # TripLedger
 
-Review base. The app is added in the stacked pull requests, starting with the project scaffold.
+Travel expense tracker scaffold. Later review steps add expenses, accounts, and install support.
