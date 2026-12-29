@@ -2,6 +2,30 @@
 
 Travel expense tracker for multi-currency trips. Record spends in the currency you paid, keep a home **default currency**, and view each month either converted into that default or grouped by original currency.
 
+## Demo
+
+The walkthrough below is from the published app. It creates an account, adds two expenses in euros, shows the month total in the default currency and then grouped by original currency, and sets the default currency to HKD so the next expense starts in HKD.
+
+![TripLedger demo walkthrough](docs/demo/tripledger-demo.gif)
+
+[Open the sharper demo video](docs/demo/tripledger-demo.mp4) (about 48 seconds).
+
+Monthly total converted into HKD:
+
+![TripLedger monthly total converted into HKD](docs/demo/dashboard.png)
+
+The same month grouped by original currency:
+
+![TripLedger monthly total grouped by currency](docs/demo/by-currency.png)
+
+Default currency saved as HKD:
+
+![TripLedger settings with HKD as the default currency](docs/demo/settings.png)
+
+A new expense opens on that default currency:
+
+![Add expense form with HKD selected](docs/demo/expense-form.png)
+
 ## Features
 
 - Email and password accounts with Better Auth
