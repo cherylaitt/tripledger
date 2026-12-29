@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CurrencySelect } from "@/components/currency-select";
 import { Button } from "@/components/ui/button";
 import {
@@ -50,6 +50,8 @@ export function ExpenseForm({
   const [note, setNote] = useState(expense?.note ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const openKey = open ? `${expense?.id ?? "new"}:${defaultCurrency}` : "";
+  const [seenOpenKey, setSeenOpenKey] = useState(openKey);
 
   function resetFromProps() {
     setAmount(expense ? String(expense.amount) : "");
@@ -58,7 +60,18 @@ export function ExpenseForm({
     setCategory(expense?.category ?? "Food");
     setNote(expense?.note ?? "");
     setError(null);
+    setSaving(false);
   }
+
+  if (openKey !== seenOpenKey) {
+    setSeenOpenKey(openKey);
+    if (open) resetFromProps();
+  }
+
+  useEffect(() => {
+    if (open || expense) return;
+    setCurrency(defaultCurrency);
+  }, [defaultCurrency, expense, open]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -86,6 +99,7 @@ export function ExpenseForm({
       if (!res.ok) {
         throw new Error(data.error || "Could not save expense");
       }
+      resetFromProps();
       onOpenChange(false);
       onSaved();
     } catch (err) {
@@ -99,7 +113,7 @@ export function ExpenseForm({
     <Dialog
       open={open}
       onOpenChange={(next) => {
-        if (next) resetFromProps();
+        if (!next) resetFromProps();
         onOpenChange(next);
       }}
     >
