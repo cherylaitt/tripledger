@@ -5,6 +5,16 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const sessionCookie = getSessionCookie(request);
   const isAuthPage = pathname === "/sign-in" || pathname === "/sign-up";
+  const isPublicAsset =
+    pathname === "/offline" ||
+    pathname === "/offline.html" ||
+    pathname === "/sw.js" ||
+    pathname === "/manifest.webmanifest" ||
+    pathname.startsWith("/icons/");
+
+  if (isPublicAsset) {
+    return NextResponse.next();
+  }
 
   if (!sessionCookie && !isAuthPage && !pathname.startsWith("/api/auth")) {
     if (pathname.startsWith("/api/")) {
@@ -23,5 +33,16 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/settings", "/sign-in", "/sign-up", "/api/:path*"],
+  matcher: [
+    "/",
+    "/settings",
+    "/sign-in",
+    "/sign-up",
+    "/offline",
+    "/offline.html",
+    "/sw.js",
+    "/manifest.webmanifest",
+    "/icons/:path*",
+    "/api/:path*",
+  ],
 };
